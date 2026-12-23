@@ -72,7 +72,10 @@ brew test repo-companion
 `macos-latest` and `ubuntu-latest` checks must pass. `scripts/bump.py --pr`
 does the branch, commit, push, and PR in one step.
 
-CI runs on every pull request and on pushes that touch `Formula/**` or the
-workflow. A weekly scheduled run also fails when the tap is behind the latest
-GitHub release, which is the "forgot to bump" alarm. `livecheck` reads the
-latest release, so prereleases are ignored.
+CI runs on every pull request, and the required macOS and Ubuntu checks must
+pass before merge. Pushes to `main` do not run CI, so a merged bump does not
+leave a red run when GitHub has no macOS runner available. A weekly scheduled
+run also checks the tap against current Homebrew and fails when it is behind
+the latest GitHub release, which is the "forgot to bump" alarm. Run the
+workflow manually with `workflow_dispatch` when you want a check on demand.
+`livecheck` reads the latest release, so prereleases are ignored.
