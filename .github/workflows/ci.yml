@@ -1,16 +1,13 @@
 name: ci
 
-# The tap only changes when a new formula version is committed, so push runs are
-# limited to formula (or workflow) changes. Pull requests always run because
-# their checks are required by branch protection. The weekly schedule keeps
-# validating against current Homebrew and fails if the tap falls behind the
-# latest upstream release. Use workflow_dispatch to re-check on demand.
+# Every pull request runs the checks and must pass before merge because
+# branch protection requires both macOS and Ubuntu. A post-merge push run would
+# only repeat checks that already passed and can fail spuriously when GitHub
+# has no macOS runner available, so pushes do not trigger CI. The weekly
+# schedule keeps validating against current Homebrew and fails if the tap falls
+# behind the latest upstream release. Use workflow_dispatch to re-check on
+# demand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "Formula/**"
-      - ".github/workflows/**"
   # Every pull request runs the checks: they are required by branch protection,
   # so a path filter here would leave some PRs permanently unmergeable.
   pull_request:
@@ -60,7 +57,7 @@ jobs:
         run: brew livecheck --quiet --formula "$TAP/repo-companion"
 
       - name: check the tap is not behind the latest release
-        if: runner.os == 'macOS' && github.event_name != 'push' && github.event_name != 'pull_request'
+        if: runner.os == 'macOS' && github.event_name != 'pull_request'
         env:
           TAP: ${{ steps.brew.outputs.tap-name }}
         run: |
