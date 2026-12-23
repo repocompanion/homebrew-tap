@@ -10,21 +10,21 @@ class RepoCompanion < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/repocompanion/companion/releases/download/v0.2.0/companion_0.2.0_darwin_arm64.tar.gz"
-      sha256 "d87fd3fc7978109430bacafed1c6ff502cb1016001a380b226f8dc3ec41ba0e3"
+      url "https://github.com/repocompanion/companion/releases/download/v0.3.0/companion_0.3.0_darwin_arm64.tar.gz"
+      sha256 "11042b011d8122f02ff5627ccc7968d9486c80f8cd02a74c152d6c248ea76e6e"
     else
-      url "https://github.com/repocompanion/companion/releases/download/v0.2.0/companion_0.2.0_darwin_amd64.tar.gz"
-      sha256 "b71feddaf73e9bcc00399d55322e58e6a90288509a336e05e36067131e3d9996"
+      url "https://github.com/repocompanion/companion/releases/download/v0.3.0/companion_0.3.0_darwin_amd64.tar.gz"
+      sha256 "86e1f0240cb84ea5712f779f547e6802ccbc9627557083635acb69d2af24cba6"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/repocompanion/companion/releases/download/v0.2.0/companion_0.2.0_linux_arm64.tar.gz"
-      sha256 "8e092c806e0cf4af02499dc6dc3da73c026f8b83848135e2bc6d575a27ac0b8a"
+      url "https://github.com/repocompanion/companion/releases/download/v0.3.0/companion_0.3.0_linux_arm64.tar.gz"
+      sha256 "3c1ca2c2d46358d7137b9d31391eefb204dbb319aa565c992dcfd56968e203f1"
     else
-      url "https://github.com/repocompanion/companion/releases/download/v0.2.0/companion_0.2.0_linux_amd64.tar.gz"
-      sha256 "267506e38b174e004bc496c738e19bb786d25a2e7a3d2cddefbd60e68356cdf2"
+      url "https://github.com/repocompanion/companion/releases/download/v0.3.0/companion_0.3.0_linux_amd64.tar.gz"
+      sha256 "e15caa135ee502d989a79f2994b0ff89467db4e7c4850bff7b00b42c88818030"
     end
   end
 
